@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-Hant"><head>
+<!-- EmilyDuet:start -->
+<!--
+  跟 Sonnet 5.6 寫的程式下五子棋
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  改版：https://emilyduet.github.io/game-remix/games/gomoku/
+  原版：https://emilyduet.github.io/sonnet-demos/gomoku/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/game-remix/games/gomoku/"><meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="五子棋｜手機打開就能玩"><meta property="og:description" content="跟三種程度的電腦下，可以悔棋。免費，不用下載。"><meta property="og:url" content="https://emilyduet.github.io/game-remix/games/gomoku/"><meta property="og:image" content="https://emilyduet.github.io/game-remix/media/og/gomoku.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "跟 Sonnet 5.6 寫的程式下五子棋", "url": "https://emilyduet.github.io/sonnet-demos/gomoku/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五子棋｜EmilyDuet</title><link rel="icon" href="data:,"><meta name="description" content="三支五子棋程式都是 Claude Sonnet 5.6 寫的，強度分別是低、中、高。選一支，看你贏不贏得了。">
+<link rel="stylesheet" href="game.css">
+<style>html,body{overscroll-behavior-x:none}</style>
+<style id="ed-nolink">body>#ed-credit,body>a[href*="youtube.com/channel"],#ed-credit{pointer-events:none!important}dialog #ed-credit{pointer-events:auto!important}</style>
+</head><body><main>
+<header><h1><i></i>五子棋</h1><!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener">EmilyDuet</a>
+<button id="sound" aria-pressed="false">音效關</button></header>
+<div id="bar"><p id="rule">橫、直、斜，先連五就贏</p><button id="config" aria-expanded="false" aria-controls="settings">初級・我先下</button></div>
+<div id="settings" hidden>
+<section id="lv" aria-label="電腦程度與我的勝場">
+<button data-level="low">初級 <small></small></button>
+<button data-level="medium">中級 <small></small></button>
+<button data-level="high">高級 <small></small></button>
+</section>
+<section id="order" aria-label="先後手">
+<button id="n1">我先下</button><button id="n2">電腦先下</button>
+</section>
+</div>
+<div id="info" role="status"><strong id="s"></strong><span id="hint"></span></div>
+<div id="board">
+<canvas id="b" width="960" height="960" aria-label="十五路五子棋盤，按住交叉點預覽，放開落子"></canvas>
+<div id="impact" hidden></div><div id="aim" hidden></div><canvas id="zoom" width="180" height="180" hidden aria-hidden="true"></canvas>
+</div>
+<section><button id="u">悔棋</button><button id="again">重新開局</button></section>
+<button id="lesson" hidden></button>
+<footer><button id="share" hidden>傳給朋友</button><a href="https://emilyduet.github.io/games/">看其他遊戲</a><span id="count"></span></footer>
+</main>
+<script src="game.js"></script><script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/sonnet-demos/gomoku/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/sonnet-demos/gomoku/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+</body></html>

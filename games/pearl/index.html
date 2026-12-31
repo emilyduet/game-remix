@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<!-- EmilyDuet:start -->
+<!--
+  一顆珍珠變一億（原作 Claude Opus 5.6，改版 GPT-6.3 Astra）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  改版：https://emilyduet.github.io/game-remix/games/pearl/
+  原版：https://emilyduet.github.io/opus-games/games/pearl/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/game-remix/games/pearl/"><meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="一顆珍珠變一億｜手機打開就能玩"><meta property="og:description" content="左右滑選數字門，珍珠越滾越多。免費，不用下載。"><meta property="og:url" content="https://emilyduet.github.io/game-remix/games/pearl/"><meta property="og:image" content="https://emilyduet.github.io/game-remix/media/og/pearl.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "一顆珍珠變一億（Claude Opus 5.6，強度 high）", "url": "https://emilyduet.github.io/opus-games/games/pearl/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>一顆珍珠變一億</title>
+<link rel="stylesheet" href="screen.css">
+<script type="importmap">{"imports":{"three":"../../vendor/three187/build/three.module.js"}}</script>
+<script id="ed-guard">(()=>{let e=-1e9;const t=e=>e.target.closest&&e.target.closest("#ed-credit");for(const n of["pointerdown","pointermove","pointerup","keydown"])addEventListener(n,n=>{t(n)||(e=performance.now())},{capture:!0,passive:!0});addEventListener("click",n=>{t(n)&&performance.now()-e<4e3&&n.preventDefault()},!0)})();</script>
+</head>
+<body>
+<canvas id="c" aria-label="珍珠跑道。點左邊或右邊、滑動或按方向鍵移動。"></canvas>
+<div id="ui">
+<div id="tools">
+<button id="help" aria-label="玩法說明">？</button>
+<button id="pause" aria-label="暫停" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button>
+<button id="mute" aria-label="靜音"></button>
+</div>
+<div id="hud" hidden>
+<div id="count"><i class="boba"></i><strong id="cnt">1</strong></div>
+<div id="progress"><div id="bar"><i></i></div><span id="gateNo"></span></div>
+</div>
+<div id="streak" hidden><span>★</span> <strong></strong></div>
+<div id="choice" hidden><span></span><span></span></div>
+<div id="toast" role="status"></div>
+<div id="score" hidden><small>這杯得分</small><div class="num">0</div><small id="scsub"></small></div>
+<div id="start">
+<div id="cupno"><span></span><small></small></div>
+<h1 aria-label="一顆珍珠變一億">
+<svg viewBox="0 0 530 204" aria-hidden="true">
+<defs>
+<linearGradient id="milk" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#fff1bf"/><stop offset=".5" stop-color="#ffc571"/><stop offset="1" stop-color="#c26938"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff992"/><stop offset=".55" stop-color="#ffda42"/><stop offset="1" stop-color="#ff9f16"/></linearGradient>
+<path id="star" d="M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15Z"/>
+<g id="pearl"><circle r="13" fill="#50251b" stroke="#381b18" stroke-width="3"/><ellipse cx="-4" cy="-5" rx="5" ry="3.5" fill="#fff7df"/><path d="M2 9Q8 8 9 3" stroke="#ad5e39" stroke-width="3" fill="none"/></g>
+<g id="letters" text-anchor="middle" stroke-linejoin="round" font-weight="1000">
+<text x="218" y="83" font-size="75" letter-spacing="3" textLength="307" lengthAdjust="spacingAndGlyphs">一顆珍珠</text>
+<text x="221" y="179" font-size="100" letter-spacing="4" textLength="307" lengthAdjust="spacingAndGlyphs">變一億</text>
+</g>
+</defs>
+<g fill="#ffd442" stroke="#512613" stroke-width="4" stroke-linejoin="round">
+<use href="#star" transform="translate(40 61) scale(1.15)"/><use href="#star" transform="translate(382 23) scale(.72)"/>
+<use href="#star" transform="translate(487 158) scale(1.15)"/>
+</g>
+<use href="#pearl" transform="translate(32 130) rotate(-15) scale(1.22)"/><use href="#pearl" transform="translate(56 171) scale(.68)"/>
+<g transform="translate(437 110) rotate(14)" stroke="#452012" stroke-linejoin="round" stroke-width="7">
+<path d="M-7-37L-1-87H18L10-37" fill="#31d7bb"/>
+<path d="M1-77L13-72M-1-61L11-56" stroke="#fff9e6" stroke-width="6"/>
+<path d="M-52-40H52L41 61Q40 73 26 73H-26Q-40 73-41 61Z" fill="url(#milk)"/>
+<path d="M-46-24Q-23-9 0-23T46-24L47-40H-47Z" fill="#fff8dc" stroke="none"/>
+<path d="M-35-19L-30 25" fill="none" stroke="#fff3c9" stroke-linecap="round"/>
+<use href="#pearl" x="-23" y="44"/><use href="#pearl" x="5" y="52"/><use href="#pearl" x="24" y="34"/>
+<path d="M-56-35Q-63-35-60-45L-56-54Q-55-58-48-58H48Q55-58 56-54L60-45Q63-35 56-35Z" fill="#fffaf0"/>
+<path d="M-53-43H53" stroke="#87e4c5" stroke-width="6"/>
+<path d="M-18 0V6M18 0V6M-6 9Q0 18 6 9" fill="none" stroke-linecap="round"/>
+<path d="M-30 13H-24M24 13H30" stroke="#f17754" stroke-linecap="round"/>
+</g>
+<use href="#letters" fill="#412113" stroke="#412113" stroke-width="23" transform="translate(0 6)"/>
+<use href="#letters" fill="#8b4728" stroke="#8b4728" stroke-width="18" transform="translate(0 5)"/>
+<use href="#letters" fill="#411f15" stroke="#411f15" stroke-width="20"/>
+<use href="#letters" fill="#fff8df" stroke="#fff8df" stroke-width="2.4"/>
+<text x="221" y="179" font-size="100" font-weight="1000" text-anchor="middle" letter-spacing="4" textLength="307" lengthAdjust="spacingAndGlyphs" fill="url(#gold)" stroke="#ffce35" stroke-width="3">變一億</text>
+</svg>
+</h1>
+<div id="launch">
+<div id="hint"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6L2 12L8 18M24 6L30 12L24 18M2 12H30"/></svg><span id="instruction">左右滑，選門讓珍珠變多</span></div>
+<div class="row"><button class="primary" id="play">開始滾<span>▶</span></button>
+<button id="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="17" rx="4"/><path d="M7 2V7M17 2V7M3 10H21M8 16L11 18L16 14"/></svg><span>每日一杯<small id="dailyBest"></small></span></button></div>
+</div>
+</div>
+<div id="end" aria-live="polite" hidden><h2></h2><p></p><div id="result"></div>
+<div class="row"><button id="again">同杯重來</button><button id="next" class="primary">再來一杯</button></div>
+<div class="links"><button id="share">傳給朋友</button><a href="https://emilyduet.github.io/games/">看其他遊戲</a></div>
+</div>
+<div id="cover" hidden>
+<section role="dialog" aria-modal="true" aria-labelledby="heading">
+<h2 id="heading"></h2>
+<p>點左邊或右邊選門。滑動可微調。<br>黃框會圈住你選的門。</p>
+<p><b>先撿珍珠，再選門。</b><br>有 6 顆時，×3 變 18 顆，＋20 變 26 顆。<br>避開紅圈、吸管和湯匙。小心隊尾！</p>
+<p>滾進 <b>4,700 顆</b> 就有一億分。<br>每日一杯比進杯顆數。同分比誰掉得少。</p>
+<button id="resume" class="primary">知道了</button>
+<button id="home">回首頁</button>
+</section>
+</div>
+</div>
+<div id="err" role="alert" hidden>這台裝置開不了 3D 畫面。請換個瀏覽器試試。</div>
+<script type="module" src="runner.js"></script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:env(safe-area-inset-left,0px);top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),e=location.hostname;for(const e of["pointerdown","mousedown","touchstart","click"])t.addEventListener(e,t=>t.stopPropagation());e&&"emilyduet.github.io"!==e&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(e)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/opus-games/games/pearl/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/opus-games/games/pearl/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+</body>
+</html>

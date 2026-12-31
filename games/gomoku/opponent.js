@@ -1,0 +1,1 @@
+const module={exports:{}};let exports=module.exports;importScripts("bots/"+self.location.search.slice(1)+".js"),self.onmessage=({data:e})=>{self.postMessage(module.exports.move(e.board,e.color))};

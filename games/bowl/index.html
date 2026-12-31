@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  多煮一碗（原作 Claude Opus 5.6，改版 GPT-6.3 Astra）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  改版：https://emilyduet.github.io/game-remix/games/bowl/
+  原版：https://emilyduet.github.io/opus-demos/works/bowl/high/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/game-remix/games/bowl/"><meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="多煮一碗｜手機打開就能玩"><meta property="og:description" content="照順序撈湯圓，盛滿三碗。免費，不用下載。"><meta property="og:url" content="https://emilyduet.github.io/game-remix/games/bowl/"><meta property="og:image" content="https://emilyduet.github.io/game-remix/media/og/bowl.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "多煮一碗（Claude Opus 5.6，強度 high）", "url": "https://emilyduet.github.io/opus-demos/works/bowl/high/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>多煮一碗</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>html,body{overscroll-behavior-x:none}</style>
+<style id="ed-nolink">body>#ed-credit,body>a[href*="youtube.com/channel"],#ed-credit{pointer-events:none!important}dialog #ed-credit{pointer-events:auto!important}</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.8 7M4 4v6h6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="collapse" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 1.8m0 3v.2"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 4h12q0 11-6 11T6 4ZM6 6H2q0 6 6 6m10-6h4q0 6-6 6m-4 3v5m-4 0h8"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<canvas id="branches" aria-hidden="true"></canvas>
+<main>
+<header>
+<h1><svg class="logo" viewBox="0 0 62 55" aria-hidden="true">
+<path d="M5 27q5 20 26 20t26-20" fill="#d74d39" stroke="#ffc78a" stroke-width="2"/>
+<path d="M6 31q26 9 50 0M22 49h18" stroke="#ffe8bd" stroke-width="3"/>
+<ellipse cx="31" cy="26" rx="26" ry="6" fill="#e0a15c" stroke="#ffdc9f" stroke-width="2"/>
+<g fill="#fff2d4" stroke="#ad5439"><circle cx="19" cy="24" r="6"/><circle cx="42" cy="23" r="6"/><circle cx="30" cy="23" r="7" fill="#ffb19a"/></g>
+<path d="M6 26q25 9 50 0M23 13c-7-6 4-6 0-11m9 11c-6-5 5-6 0-12m9 13c-5-4 4-5 1-10" stroke="#ffe8bd" stroke-width="2"/>
+</svg>多煮一碗<span class="seal">冬至</span></h1>
+<nav aria-label="設定">
+<button id="audio" aria-pressed="true"><svg><use href="#sound"/></svg><span>音效</span></button>
+<button id="guide"><svg><use href="#help"/></svg>玩法</button>
+</nav>
+</header>
+<div class="stage">
+<section id="player" aria-label="動畫短片">
+<button id="screen" aria-label="暫停短片">
+<canvas id="film" width="320" height="180" role="img" aria-label="多煮一碗。每逢冬至，媽媽都替孩子留一碗湯圓。"></canvas>
+<span id="centerPlay" hidden><svg><use href="#play"/></svg><span></span></span>
+</button>
+<div class="controls">
+<button class="icon" id="toggle"><svg><use href="#pause"/></svg></button>
+<input type="range" id="seek" min="0" max="60" step="0.1" value="0" aria-label="短片進度">
+<span class="time"><span id="elapsed">0:00</span><span> / 1:00</span></span>
+<button class="icon" id="expandFilm" aria-label="放大短片"><svg><use href="#expand"/></svg></button>
+</div>
+</section>
+<section id="kitchen" aria-label="撈湯圓" hidden>
+<div id="board">
+<canvas id="pot" aria-hidden="true"></canvas>
+<div id="pieces"></div>
+<div id="curtain" hidden>
+<canvas id="family" width="516" height="176" aria-hidden="true"></canvas>
+<span id="message" role="status"></span>
+<button class="primary" id="continue"></button>
+<div id="extras" hidden>
+<button id="share" aria-live="polite">傳給朋友</button>
+<a href="https://emilyduet.github.io/games/">看其他遊戲</a>
+</div>
+<input id="copyText" aria-label="請長按複製" readonly hidden>
+</div>
+</div>
+<div class="controls game-controls">
+<button id="leave"><svg><use href="#back"/></svg>看短片</button>
+<span id="feedback" role="status"></span>
+<button class="icon" id="hold" aria-label="暫停遊戲"><svg><use href="#pause"/></svg></button>
+</div>
+</section>
+<aside class="paper">
+<div id="intro">
+<div class="eyebrow">冬至小遊戲</div>
+<h2>撈湯圓</h2>
+<p id="tagline">照順序撈滿三碗。</p>
+</div>
+<div id="order" hidden>
+<div class="eyebrow" id="batch"></div>
+<h2 id="owner"></h2>
+<div id="recipe" role="group" aria-label="湯圓順序"></div>
+<strong id="next" aria-live="polite"></strong>
+</div>
+<canvas id="dish" width="720" height="488" aria-hidden="true"></canvas>
+<div id="invitation">
+<button class="primary" id="start"><span>開始遊戲</span><svg><use href="#arrow"/></svg></button>
+<span class="record"><svg><use href="#trophy"/></svg><span id="record"></span></span>
+</div>
+<div id="progress" hidden>
+<div class="points"><span>得分 <b id="score"></b></span><span id="summary" hidden>盛好 14 顆</span><span id="combo"></span></div>
+<div id="meter"><div></div></div>
+</div>
+</aside>
+</div>
+<footer><span id="creditSlot">原作 </span><span>CC BY-NC 4.0</span></footer>
+</main>
+<dialog id="instructions" aria-labelledby="guideTitle">
+<form method="dialog"><button class="icon" aria-label="關閉說明" autofocus><svg><use href="#cross"/></svg></button></form>
+<h2 id="guideTitle">怎麼撈湯圓？</h2>
+<p>照紅圈的口味，撈滿三碗。再玩時，挑金圈能一次撈兩顆。</p>
+<div class="flavors"><span class="sweet f0"></span>白玉<span class="sweet f1"></span>紅梅<span class="sweet f2"></span>艾草</div>
+<p>每顆 100 分。第二碗 4 秒、第三碗 2.8 秒內接著撈。越快、連越多，分數越高。</p>
+<p>撈錯或超時會斷連擊。撈錯時，等湯圓晃完再撈。看短片會保留進度。</p>
+<p class="fine">鍵盤可按 1 到 7 撈湯圓。空白鍵可暫停或繼續。短片可用左右鍵快轉或倒轉。</p>
+<form method="dialog"><button class="primary">知道了</button></form>
+</dialog>
+<script src="movie.js"></script>
+<script src="game.js"></script>
+<script src="kitchen.js"></script>
+<script src="app.js" defer></script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/opus-demos/works/bowl/high/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/opus-demos/works/bowl/high/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+</body>
+</html>
